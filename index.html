@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestro contador ♡</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      color: #875b6b;
+      background: linear-gradient(135deg, #ffe4ee, #fff8df, #fff0f5);
+      overflow-x: hidden;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      padding: 42px 28px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.88);
+      border: 3px solid #ffd5e4;
+      border-radius: 30px;
+      box-shadow: 0 14px 35px rgba(210, 143, 166, 0.18);
+    }
+
+    .heart {
+      color: #f28eae;
+      font-size: 32px;
+      animation: latido 1.5s infinite;
+    }
+
+    h1 {
+      margin: 12px 0 8px;
+      color: #d9799c;
+      font-size: clamp(28px, 6vw, 42px);
+    }
+
+    .subtitle {
+      margin: 0 0 28px;
+      color: #a77b69;
+      font-size: 16px;
+    }
+
+    .date {
+      display: inline-block;
+      padding: 10px 18px;
+      margin-bottom: 25px;
+      background: #fff2b9;
+      border-radius: 20px;
+      color: #9b7950;
+      font-weight: bold;
+    }
+
+    .counter {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 0 auto 24px;
+    }
+
+    .unit {
+      padding: 20px 8px;
+      background: #ffeaf1;
+      border: 1px solid #ffd2e0;
+      border-radius: 18px;
+    }
+
+    .number {
+      display: block;
+      color: #d66f96;
+      font-size: clamp(25px, 6vw, 38px);
+      font-weight: bold;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .label {
+      display: block;
+      margin-top: 6px;
+      color: #9a7783;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .message {
+      margin: 12px 0 0;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .footer {
+      margin-top: 25px;
+      color: #d88ba5;
+      font-size: 20px;
+      letter-spacing: 8px;
+    }
+
+    .cute-note {
+      max-width: 470px;
+      margin: 24px auto 0;
+      padding: 15px 18px;
+      background: #fff8d9;
+      border: 1.5px dashed #f0d98a;
+      border-radius: 18px;
+      color: #987653;
+      font-size: 14px;
+      line-height: 1.6;
+      transform: rotate(-1deg);
+    }
+
+    .sticker-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0 4px;
+    }
+
+    .sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border: 1px solid #f8d7e3;
+      border-radius: 999px;
+      background: #fff4f7;
+      color: #bd7890;
+      font-size: 13px;
+      box-shadow: 0 4px 10px rgba(210, 143, 166, 0.10);
+    }
+
+    .sparkle {
+      position: absolute;
+      color: #e8c45d;
+      font-size: 23px;
+      animation: brillar 2s ease-in-out infinite;
+    }
+
+    .sparkle.left { top: 24px; left: 28px; }
+    .sparkle.right { top: 25px; right: 30px; animation-delay: .8s; }
+
+    .tiny-flower {
+      display: inline-block;
+      color: #e99ab4;
+      font-size: 18px;
+      margin: 0 3px;
+      animation: girar 7s linear infinite;
+    }
+
+    .signature {
+      margin-top: 18px;
+      color: #d68ba4;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 17px;
+    }
+
+    @keyframes brillar {
+      0%, 100% { opacity: .55; transform: scale(.85) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(18deg); }
+    }
+
+    @keyframes girar {
+      to { transform: rotate(360deg); }
+    }
+
+    .floating-heart {
+      position: fixed;
+      color: rgba(239, 143, 174, 0.55);
+      font-size: 22px;
+      animation: flotar 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .h1 { top: 9%; left: 8%; }
+    .h2 { top: 18%; right: 10%; animation-delay: 1s; }
+    .h3 { bottom: 12%; left: 12%; animation-delay: 2s; }
+    .h4 { bottom: 9%; right: 9%; animation-delay: 3s; }
+
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0) rotate(-8deg); }
+      50% { transform: translateY(-18px) rotate(8deg); }
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 34px 16px; }
+      .counter { grid-template-columns: repeat(2, 1fr); }
+      .unit { padding: 17px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <span class="floating-heart h1">♡</span>
+  <span class="floating-heart h2">♥</span>
+  <span class="floating-heart h3">♡</span>
+  <span class="floating-heart h4">♥</span>
+
+  <main class="card">
+    <span class="sparkle left">✧</span>
+    <span class="sparkle right">✧</span>
+    <div class="heart">♥</div>
+    <h1>Un tiempo muy bonito</h1>
+    <p class="subtitle">Cada día suma un recuerdo más ♡</p>
+
+    <div class="date">Desde el 25 de septiembre de 2026</div>
+
+    <section class="counter" aria-label="Tiempo transcurrido">
+      <div class="unit">
+        <span class="number" id="days">0</span>
+        <span class="label">Días</span>
+      </div>
+      <div class="unit">
+        <span class="number" id="hours">00</span>
+        <span class="label">Horas</span>
+      </div>
+      <div class="unit">
+        <span class="number" id="minutes">00</span>
+        <span class="label">Minutos</span>
+      </div>
+      <div class="unit">
+        <span class="number" id="seconds">00</span>
+        <span class="label">Segundos</span>
+      </div>
+    </section>
+
+    <p class="message">
+      Desde aquel día, el calendario sigue avanzando<br>
+      y nuestra historia sigue sumando momentos. <span style="color:#e987a8">♡</span>
+    </p>
+
+    <div class="sticker-row">
+      <span class="sticker">🧸 ositos y abrazos</span>
+      <span class="sticker">🌷 floreciendo juntos</span>
+      <span class="sticker">🍓 sweet moments</span>
+    </div>
+
+    <div class="cute-note">
+      ✨ Un recordatorio pequeñito: los días especiales no solo se cuentan,
+      también se guardan en el corazón. ♡
+    </div>
+
+    <div class="footer">♡ ♥ ♡ ♥ ♡</div>
+    <div class="signature"><span class="tiny-flower">✿</span> hechos de pequeños momentos <span class="tiny-flower">✿</span></div>
+  </main>
+
+  <script>
+    // Fecha de inicio: 25 de septiembre de 2026.
+    // El contador se actualiza automáticamente cada segundo.
+    const fechaInicio = new Date(2026, 8, 25, 0, 0, 0);
+
+    function actualizarContador() {
+      const ahora = new Date();
+      const diferencia = ahora - fechaInicio;
+
+      if (diferencia < 0) {
+        document.getElementById("days").textContent = "0";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        return;
+      }
+
+      const totalSegundos = Math.floor(diferencia / 1000);
+      const dias = Math.floor(totalSegundos / 86400);
+      const horas = Math.floor((totalSegundos % 86400) / 3600);
+      const minutos = Math.floor((totalSegundos % 3600) / 60);
+      const segundos = totalSegundos % 60;
+
+      document.getElementById("days").textContent = dias;
+      document.getElementById("hours").textContent = String(horas).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutos).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(segundos).padStart(2, "0");
+    }
+
+    actualizarContador();
+    setInterval(actualizarContador, 1000);
+  </script>
+</body>
+</html>
